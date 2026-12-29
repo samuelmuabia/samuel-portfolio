@@ -4,17 +4,22 @@ interface FooterProps {
   dict: {
     footer: {
       text: string;
+      rights: string;
     };
   };
 }
 
 export default function Footer({ dict }: FooterProps) {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-gray-900 text-white py-6 sm:py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="text-gray-400 text-sm sm:text-base">{dict.footer.text}</p>
+    <footer className="border-t border-white/10 bg-slate-950 py-8 text-white">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-center text-sm text-slate-400 sm:px-6 md:flex-row md:text-left lg:px-8">
+        <p>
+          © {year} {dict.footer.text}. {dict.footer.rights}
+        </p>
+        <p>Next.js · React · TypeScript · Tailwind CSS</p>
       </div>
     </footer>
   );
 }
-

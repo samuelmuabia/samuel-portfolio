@@ -1,140 +1,377 @@
 {
-  "nav": {
-    "home": "Startseite",
-    "experience": "Erfahrung",
-    "projects": "Projekte",
-    "contact": "Kontakt"
-  },
-  "hero": {
-    "headline": "Software-Ingenieur | WordPress Entwickler | Full-Stack & Mobile Automation Spezialist",
-    "summary": "Motivierter Profi mit über 2,5 Jahren Erfahrung und aktuell Masterstudent in Informatik in Deutschland. Spezialisiert auf WordPress Entwicklung, Full-Stack-Entwicklung, Mobile Automation und Performance-Optimierung.",
-    "ctaWork": "Meine Arbeit ansehen",
-    "ctaCV": "Lebenslauf herunterladen"
-  },
-  "skills": {
-    "title": "Meine technischen Fähigkeiten",
-    "programming": {
-      "title": "Programmierung & Frameworks",
-      "items": ["PHP", "JavaScript", "Python", "Golang"]
-    },
-    "automation": {
-      "title": "Automatisierung & Testing",
-      "items": ["Appium", "Mocha", "Selenium"]
-    },
-    "cloud": {
-      "title": "Cloud & DevOps",
-      "items": ["AWS", "Docker", "CI/CD"]
-    },
-    "databases": {
-      "title": "Datenbanken & Backend",
-      "items": ["MySQL", "PostgreSQL", "Redis"]
-    }
-  },
-  "experience": {
-    "title": "Berufserfahrung",
-    "roles": [
-      {
-        "title": "Software-Ingenieur",
-        "company": "Brain Station 23 PLC",
-        "period": "Juli 2024 – September 2025",
-        "location": "Dhaka, Bangladesch",
-        "achievements": [
-          "Leitete Architektur & Implementierung eines Mobile-Automation-Frameworks (Appium, WebdriverIO) für die myBL-App.",
-          "Verbesserte Testeffizienz, Zuverlässigkeit erheblich und reduzierte Ausführungszeit um 40%.",
-          "Durchführte Performance-Tests (Apache JMeter) zur Optimierung von Serverlast und Antwortzeiten.",
-          "Leitete Migration von Predis zu PhpRedis für die MyGP-App, verbesserte Backend-Performance für Millionen von Benutzern.",
-          "Wahrte hohe Standards durch Code-Reviews, Debugging und Dokumentation."
-        ]
-      },
-      {
-        "title": "Associate Software-Ingenieur",
-        "company": "Brain Station 23 PLC",
-        "period": "Januar 2024 – Juni 2024",
-        "location": "Dhaka, Bangladesch",
-        "achievements": [
-          "Entwickelte & wartete benutzerdefinierte WordPress-Websites für internationale Kunden (Niederlande, Norwegen).",
-          "Erstellte die vollständige Alliance Française de Dhaka Website mit benutzerdefinierten Plugins, API-Integration und Online-Registrierungssystem.",
-          "Überarbeitete die Larive International (Niederlande) Unternehmenswebsite aus Figma-Designs.",
-          "Verwaltete AWS-Server-Migration (EC2, S3, CloudFront) für Kunden.",
-          "Entwickelte ein benutzerdefiniertes E-Mail-Benachrichtigungssystem für CMC Group Europe zur Automatisierung von Geschäftsworkflows."
-        ]
-      },
-      {
-        "title": "Software-Ingenieur-Trainee",
-        "company": "Brain Station 23 PLC",
-        "period": "September 2022 – Dezember 2023",
-        "location": "Dhaka, Bangladesch",
-        "achievements": [
-          "Sammelte grundlegende Erfahrung in PHP, HTML, CSS und WordPress-Entwicklung.",
-          "Unterstützte bei Debugging, Testing und Dokumentation für Kundenprojekte.",
-          "Nahm aktiv an strukturiertem Training zu agilen Methoden und Entwicklungsbest Practices teil."
-        ]
-      }
-    ]
-  },
-  "projects": {
-    "title": "Ausgewählte Projekte",
-    "note": "Hinweis: Der Quellcode für diese Projekte ist proprietär und aufgrund der Unternehmensrichtlinie nicht öffentlich verfügbar.",
-    "items": [
-      {
-        "title": "MyGP App - Backend-Optimierung",
-        "description": "Leitete eine leistungskritische Migration von Predis zu PhpRedis für eine hochfrequente Mobile-Anwendung, was zu einer 50%igen Reduzierung der Antwortzeiten und verbesserter Systemskalierbarkeit führte.",
-        "technologies": ["PHP", "Laravel", "Lumin","Redis", "MySQL", "AWS"],
-        "liveUrl": "https://www.grameenphone.com/personal/services/digital-services/mygp-app",
-        "image": "/projects/mygp.png",
-        "category": "Backend-Entwicklung"
-      },
-      {
-        "title": "myBL App - Mobile Automation Framework",
-        "description": "Architizierte und entwickelte ein umfassendes Mobile-Automation-Testframework mit Appium und WebdriverIO, erhöhte Testabdeckung von 60% auf 95% und reduzierte manuelle Testzeit um 70%.",
-        "technologies": ["Appium", "WebdriverIO", "JavaScript", "Mocha", "Node.js"],
-        "liveUrl": "https://banglalink.net/en/apps-and-services/apps/mybl",
-        "image": "/projects/mybl.png",
-        "category": "Mobile Automation"
-      },
-      {
-        "title": "Alliance Française de Dhaka",
-        "description": "Entwickelte eine Full-Stack-Webanwendung für eine renommierte Sprachlerninstitution mit Kursverwaltung, Studenteneinschreibung und mehrsprachiger Unterstützung.",
-        "technologies": ["Wordpress", "PHP", "AWS", "MySQL", "WooCommerce"],
-        "liveUrl": "https://www.afdhaka.org",
-        "image": "/projects/afdhaka.png",
-        "category": "Full-Stack-Entwicklung"
-      },
-      {
-        "title": "Larive International (Niederlande)",
-        "description": "Erstellte eine unternehmensebene Anwendung mit Fokus auf Skalierbarkeit und Leistung, handhabte komplexe Geschäftslogik und Transaktionen mit hohem Volumen.",
-        "technologies": ["WordPress", "PHP", "AWS", "S3 Bucket", "MySQL","JavaScript", "MySQL","Custom Plugins"],
-        "liveUrl": "https://www.larive.com",
-        "image": "/projects/larive.png",
-        "category": "Unternehmensentwicklung"
-      },
-      {
-        "title": "CMC Group Europe - WordPress Website",
-        "description": "Entwickelte eine benutzerdefinierte WordPress-Website mit erweiterten Funktionen einschließlich mehrsprachiger Unterstützung, benutzerdefinierten Post-Typen und integriertem Zahlungsgateway für eine europäische Unternehmensgruppe.",
-        "technologies": ["WordPress", "PHP", "MySQL", "WooCommerce", "Custom Themes"],
-        "liveUrl": "https://cmcgroup-europe.eu",
-        "image": "/projects/cmcgroup.png",
-        "category": "WordPress-Entwicklung"
-      },
-      {
-        "title": "Exerto - WordPress Portal",
-        "description": "Erstellte ein funktionsreiches WordPress-Portal mit benutzerdefinierten Plugins, erweitertem Content-Management und SEO-Optimierung für eine digitale Medienplattform.",
-        "technologies": ["WordPress", "PHP", "JavaScript", "Custom Plugins", "SEO"],
-        "liveUrl": "http://exerto.no",
-        "image": "/projects/exerto.png",
-        "category": "WordPress-Entwicklung"
-      }
-    ]
-  },
   "contact": {
-    "title": "Kontakt aufnehmen",
-    "message": "Ich bin derzeit offen für neue Möglichkeiten und würde mich gerne vernetzen. Kontaktieren Sie mich gerne!",
+    "cv": "Lebenslauf herunterladen (PDF)",
     "email": "E-Mail",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "message": "Ich bin offen für Werkstudenten-, Praktikums- und Teilzeitstellen im Tech-Bereich in Deutschland (Siegen oder remote). Am schnellsten erreichen Sie mich per E-Mail — ich antworte auf Englisch und lerne Deutsch.",
+    "title": "Sprechen wir miteinander"
+  },
+  "education": {
+    "availability": "Offen für Werkstudenten-, Praktikums- und Teilzeitstellen im Tech-Bereich in Deutschland — vor Ort in der Nähe von Siegen oder remote.",
+    "availabilityTitle": "Verfügbarkeit",
+    "degree": "Master Informatik — Schwerpunkt Embedded Systems",
+    "description": "Masterstudium mit Verbindung von Informatik und Embedded Systems, neben praktischer Produktentwicklung für Web- und Mobile-Software.",
+    "focusItems": [
+      "Embedded Systems und zuverlässige Software für vernetzte Geräte",
+      "Moderne Webentwicklung mit React, Next.js und TypeScript",
+      "Mobile Produktentwicklung mit Capacitor und Offline-first-Design",
+      "Deutsch lernen (aktuell A1) neben Englisch C1"
+    ],
+    "focusTitle": "Aktueller Schwerpunkt",
+    "institution": "Universität Siegen, Deutschland",
+    "subtitle": "Studium in Siegen und gleichzeitig verfügbar für praktische, praxisnahe Aufgaben.",
+    "title": "Studium & aktueller Schwerpunkt"
+  },
+  "experience": {
+    "roles": [
+      {
+        "achievements": [
+          "Leitete Architektur und Implementierung eines Frameworks zur mobilen Testautomatisierung (Appium, WebdriverIO) für die myBL-App.",
+          "Erhöhte die Testabdeckung von 60% auf 95%, reduzierte die manuelle Testzeit um 70% und die Testausführungszeit um 40%.",
+          "Führte Performance-Tests mit Apache JMeter zur Optimierung von Serverlast und Antwortzeiten durch.",
+          "Leitete die Migration von Predis zu PhpRedis für die MyGP-App und reduzierte die Antwortzeiten eines stark genutzten Produkts um 50%.",
+          "Sicherte Qualität durch Code-Reviews, Debugging und Dokumentation."
+        ],
+        "company": "Brain Station 23 PLC",
+        "location": "Dhaka, Bangladesch",
+        "period": "Juli 2024 – September 2025",
+        "title": "Software-Ingenieur"
+      },
+      {
+        "achievements": [
+          "Entwickelte und pflegte individuelle WordPress-Websites für internationale Kunden in den Niederlanden und Norwegen.",
+          "Erstellte die vollständige Website der Alliance Française de Dhaka mit individuellen Plugins, API-Integration und Online-Registrierungssystem.",
+          "Überarbeitete die Unternehmenswebsite von Larive International (Niederlande) auf Basis von Figma-Designs.",
+          "Verwaltete AWS-Servermigrationen (EC2, S3, CloudFront) für Kunden.",
+          "Entwickelte ein individuelles E-Mail-Benachrichtigungssystem für die CMC Group Europe zur Automatisierung von Geschäftsprozessen."
+        ],
+        "company": "Brain Station 23 PLC",
+        "location": "Dhaka, Bangladesch",
+        "period": "Januar 2024 – Juni 2024",
+        "title": "Associate Software-Ingenieur"
+      },
+      {
+        "achievements": [
+          "Sammelte grundlegende Erfahrung in PHP, HTML, CSS und WordPress-Entwicklung.",
+          "Unterstützte bei Debugging, Tests und Dokumentation für Kundenprojekte.",
+          "Nahm an strukturiertem Training zu agilen Methoden und bewährten Entwicklungspraktiken teil."
+        ],
+        "company": "Brain Station 23 PLC",
+        "location": "Dhaka, Bangladesch",
+        "period": "September 2022 – Dezember 2023",
+        "title": "Software-Ingenieur (Trainee)"
+      }
+    ],
+    "subtitle": "Brain Station 23 PLC, Dhaka — vom Trainee zum Software-Ingenieur.",
+    "title": "Berufserfahrung"
   },
   "footer": {
-    "text": "© 2025 Samuel Muabia Planet. Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "text": "Samuel Muabia Planet · Siegen, Deutschland"
+  },
+  "hero": {
+    "badge": "Offen für Werkstudent · Praktikum · Teilzeit im Tech-Bereich",
+    "ctaCV": "Lebenslauf herunterladen",
+    "ctaContact": "Kontakt aufnehmen",
+    "ctaWork": "Projekte ansehen",
+    "headline": "Software-Ingenieur für zuverlässige Webprodukte — jetzt mit Schwerpunkt Embedded Systems in Deutschland.",
+    "languages": "Englisch C1 · Deutsch A1 (im Aufbau)",
+    "location": "Siegen, Deutschland · Remote oder in der Nähe von Siegen",
+    "name": "Samuel Muabia Planet",
+    "stats": [
+      {
+        "label": "mobile Testabdeckung (myBL)",
+        "value": "60% → 95%"
+      },
+      {
+        "label": "manuelle Testzeit",
+        "value": "−70%"
+      },
+      {
+        "label": "MyGP-Antwortzeiten",
+        "value": "−50%"
+      },
+      {
+        "label": "Testausführungszeit",
+        "value": "−40%"
+      }
+    ],
+    "summary": "Masterstudent der Informatik (Embedded Systems) an der Universität Siegen mit Berufserfahrung bei Brain Station 23 PLC in Dhaka. Ich entwickle und optimiere WordPress- und React/Next.js-Produkte, automatisiere mobile Tests und arbeite mit AWS — mit messbaren Ergebnissen bei Performance und Testabdeckung."
+  },
+  "highlights": {
+    "items": [
+      {
+        "description": "Berufserfahrung bei Brain Station 23 PLC (2022–2025), vom Trainee zum Software-Ingenieur, mit Kundenwebsites und Backend-Arbeit für internationale Kunden in den Niederlanden, Norwegen und Europa.",
+        "title": "Produktionserfahrung, nicht nur Studium"
+      },
+      {
+        "description": "Mobile Testabdeckung von 60% auf 95% erhöht, manuelle Tests um 70% reduziert, Testausführungszeit um 40% gesenkt und MyGP-Antwortzeiten durch die Migration von Predis zu PhpRedis halbiert.",
+        "title": "Performance und Qualität in Zahlen"
+      },
+      {
+        "description": "Individuelle WordPress-Plugins und WooCommerce, PHP/Laravel-Backends, React/Next.js/TypeScript-Frontends, MySQL/PostgreSQL/Redis und AWS-Hosting mit EC2, S3 und CloudFront.",
+        "title": "Full-Stack-Web von Anfang bis Ende"
+      },
+      {
+        "title": "Embedded Systems + Software",
+        "description": "Aktueller Master-Schwerpunkt Embedded Systems an der Universität Siegen, mit Verbindung von zuverlässiger Softwareentwicklung, vernetzten Geräten und moderner Webentwicklung."
+      },
+      {
+        "description": "Wohnhaft in Siegen, verfügbar für Werkstudenten-, Praktikums- und Teilzeitstellen vor Ort in der Nähe von Siegen oder remote. Englisch C1 für die tägliche Arbeit; Deutsch A1 und aktiv im Aufbau.",
+        "title": "Bereit für deutsche Teams"
+      },
+      {
+        "description": "Wortweg, meine Offline-first-Android-App zum Deutschlernen, ist mit Capacitor, React und TypeScript gebaut — mit Spaced Repetition, Sprachfunktionen, Probeprüfungen und APK-Builds über GitHub Actions.",
+        "title": "Entwickelt und liefert eigenständig"
+      }
+    ],
+    "subtitle": "Produktionserfahrung, messbare Wirkung und ein aktueller technischer Schwerpunkt, der zu deutschen Produktteams passt.",
+    "title": "Warum ich?"
+  },
+  "meta": {
+    "description": "Software-Ingenieur und Masterstudent der Informatik (Embedded Systems) an der Universität Siegen. Erfahrung mit WordPress, React/Next.js, mobiler Testautomatisierung und AWS. Offen für Werkstudenten-, Praktikums- und Teilzeitstellen in Deutschland — Siegen oder remote.",
+    "keywords": [
+      "Samuel Muabia Planet",
+      "Werkstudent",
+      "Software-Ingenieur",
+      "Siegen",
+      "Universität Siegen",
+      "Embedded Systems",
+      "WordPress",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Appium",
+      "AWS",
+      "Frontend-Entwickler",
+      "Praktikum Deutschland"
+    ],
+    "title": "Samuel Muabia Planet — Software-Ingenieur & Masterstudent in Siegen"
+  },
+  "nav": {
+    "contact": "Kontakt",
+    "education": "Studium",
+    "experience": "Erfahrung",
+    "highlights": "Warum ich",
+    "home": "Start",
+    "projects": "Projekte",
+    "skills": "Kenntnisse"
+  },
+  "projects": {
+    "items": [
+      {
+        "category": "Eigenes Produkt",
+        "codeUrl": "https://github.com/samuelmuabia/wortweg",
+        "description": "Offline-first-Android-App zum Deutschlernen für bengalischsprachige Lernende: Wortschatz und Grammatik für A1–B1/DTZ, SM-2 Spaced Repetition, Text-to-Speech und Spracherkennung, Probeprüfungen, SQLite/IndexedDB-Speicherung, optionale Firebase-Synchronisation und signierte APK-Builds über GitHub Actions.",
+        "image": "",
+        "liveUrl": "",
+        "status": "Aktuell",
+        "technologies": [
+          "Capacitor",
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "SQLite",
+          "IndexedDB",
+          "GitHub Actions"
+        ],
+        "title": "Wortweg — Deutsch lernen (A1–B1 / DTZ)"
+      },
+      {
+        "category": "Webentwicklung",
+        "codeUrl": "https://github.com/samuelmuabia/samuel-portfolio",
+        "description": "Zweisprachiges Portfolio (Englisch/Deutsch) mit Next.js, React, TypeScript, Tailwind CSS und Framer Motion, gestaltet für schnelles Überfliegen durch Personalverantwortliche: Verfügbarkeit, Wirkungszahlen, Kenntnisse, Erfahrung und Projekte.",
+        "image": "",
+        "liveUrl": "",
+        "status": "Aktuell",
+        "technologies": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Framer Motion",
+          "i18n (EN/DE)"
+        ],
+        "title": "Portfolio-Website (diese Seite)"
+      },
+      {
+        "category": "Backend-Entwicklung",
+        "codeUrl": "",
+        "description": "Leitete eine leistungskritische Migration von Predis zu PhpRedis für eine stark genutzte mobile Anwendung, reduzierte die Antwortzeiten um 50% und verbesserte die Skalierbarkeit.",
+        "image": "/projects/mygp.png",
+        "liveUrl": "https://www.grameenphone.com/personal/services/digital-services/mygp-app",
+        "status": "Kundenprojekt",
+        "technologies": [
+          "PHP",
+          "Laravel",
+          "Redis",
+          "MySQL",
+          "AWS"
+        ],
+        "title": "MyGP-App — Backend-Optimierung"
+      },
+      {
+        "category": "Mobile Testautomatisierung",
+        "codeUrl": "",
+        "description": "Entwarf und entwickelte ein Framework zur mobilen Testautomatisierung mit Appium und WebdriverIO, erhöhte die Testabdeckung von 60% auf 95% und reduzierte die manuelle Testzeit um 70%.",
+        "image": "/projects/mybl.png",
+        "liveUrl": "https://banglalink.net/en/apps-and-services/apps/mybl",
+        "status": "Kundenprojekt",
+        "technologies": [
+          "Appium",
+          "WebdriverIO",
+          "JavaScript",
+          "Mocha",
+          "Node.js"
+        ],
+        "title": "myBL-App — Framework zur mobilen Testautomatisierung"
+      },
+      {
+        "category": "Full-Stack-WordPress",
+        "codeUrl": "",
+        "description": "Full-Stack-WordPress-Anwendung für ein Sprachinstitut: API-gestützte Kursverwaltung, Einschreibung von Lernenden, Veranstaltungsmanagement und Online-Registrierung.",
+        "image": "/projects/afdhaka.png",
+        "liveUrl": "https://www.afdhaka.org",
+        "status": "Kundenprojekt",
+        "technologies": [
+          "WordPress",
+          "PHP",
+          "AWS",
+          "MySQL",
+          "WooCommerce"
+        ],
+        "title": "Alliance Française de Dhaka"
+      },
+      {
+        "category": "Enterprise-WordPress",
+        "codeUrl": "",
+        "description": "Unternehmenswebsite auf WordPress-Basis, aus Figma-Designs neu aufgebaut, mit individuellen Plugins und AWS-Hosting, mit Fokus auf Skalierbarkeit und Performance.",
+        "image": "/projects/larive.png",
+        "liveUrl": "https://www.larive.com",
+        "status": "Kundenprojekt",
+        "technologies": [
+          "WordPress",
+          "PHP",
+          "AWS S3",
+          "MySQL",
+          "JavaScript",
+          "Individuelle Plugins"
+        ],
+        "title": "Larive International (Niederlande)"
+      },
+      {
+        "category": "WordPress-Entwicklung",
+        "codeUrl": "",
+        "description": "Individuelle WordPress-Website mit mehrsprachiger Unterstützung, eigenen Inhaltstypen, WooCommerce und einem automatisierten E-Mail-Benachrichtigungssystem für Geschäftsprozesse.",
+        "image": "/projects/cmcgroup.png",
+        "liveUrl": "https://cmcgroup-europe.eu",
+        "status": "Kundenprojekt",
+        "technologies": [
+          "WordPress",
+          "PHP",
+          "MySQL",
+          "WooCommerce",
+          "Individuelle Themes"
+        ],
+        "title": "CMC Group Europe — WordPress-Website"
+      },
+      {
+        "category": "WordPress-Entwicklung",
+        "codeUrl": "",
+        "description": "Funktionsreiches WordPress-Portal mit individuellen Plugins, erweitertem Content-Management und SEO-Optimierung für eine digitale Medienplattform.",
+        "image": "/projects/exerto.png",
+        "liveUrl": "http://exerto.no",
+        "status": "Kundenprojekt",
+        "technologies": [
+          "WordPress",
+          "PHP",
+          "JavaScript",
+          "Individuelle Plugins",
+          "SEO"
+        ],
+        "title": "Exerto (Norwegen) — WordPress-Portal"
+      }
+    ],
+    "note": "Der Quellcode der Kundenprojekte ist proprietär; Live-Links sind angegeben, soweit verfügbar. Wortweg und dieses Portfolio sind auf GitHub offen einsehbar.",
+    "subtitle": "Aktuelle eigene Projekte zuerst, danach Produktionsprojekte für Kunden.",
+    "title": "Ausgewählte Projekte",
+    "viewCode": "Auf GitHub ansehen",
+    "visitProject": "Live-Website besuchen"
+  },
+  "skills": {
+    "categories": [
+      {
+        "items": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "Tailwind CSS"
+        ],
+        "title": "Frontend"
+      },
+      {
+        "items": [
+          "PHP",
+          "WordPress",
+          "Individuelle Plugins",
+          "WooCommerce",
+          "Laravel",
+          "Python",
+          "Go",
+          "REST APIs"
+        ],
+        "title": "Backend & CMS"
+      },
+      {
+        "items": [
+          "Appium",
+          "WebdriverIO",
+          "Selenium",
+          "Mocha",
+          "Apache JMeter",
+          "Mobile Testautomatisierung"
+        ],
+        "title": "Automatisierung & Tests"
+      },
+      {
+        "items": [
+          "AWS EC2",
+          "AWS S3",
+          "CloudFront",
+          "Docker",
+          "CI/CD",
+          "GitHub Actions",
+          "Git"
+        ],
+        "title": "Cloud & DevOps"
+      },
+      {
+        "items": [
+          "MySQL",
+          "PostgreSQL",
+          "Redis",
+          "SQLite",
+          "IndexedDB"
+        ],
+        "title": "Datenbanken"
+      },
+      {
+        "title": "Mobile & Embedded",
+        "items": [
+          "Capacitor",
+          "Android-Apps",
+          "Embedded Systems",
+          "SQLite",
+          "IndexedDB",
+          "Firebase-Synchronisation"
+        ]
+      }
+    ],
+    "subtitle": "So gruppiert, wie Personalverantwortliche sie überfliegen — nur Kenntnisse, die durch meine Arbeit und Projekte belegt sind.",
+    "title": "Technische Kenntnisse"
   }
 }
-

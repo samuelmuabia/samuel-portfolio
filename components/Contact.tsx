@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaGithub, FaGlobe, FaLinkedin } from 'react-icons/fa';
+import { FaDownload, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import SectionHeading from './SectionHeading';
 
 interface ContactProps {
   dict: {
@@ -11,71 +12,73 @@ interface ContactProps {
       email: string;
       github: string;
       linkedin: string;
+      cv: string;
     };
   };
 }
 
 export default function Contact({ dict }: ContactProps) {
-  const contactLinks = [
+  const links = [
     {
       icon: FaEnvelope,
       label: dict.contact.email,
-      href: 'mailto:samuel.planet1@gmail.com', // Replace with actual email from CV
-      color: 'text-red-600',
+      value: 'samuel.planet1@gmail.com',
+      href: 'mailto:samuel.planet1@gmail.com',
+      external: false,
     },
     {
       icon: FaGithub,
       label: dict.contact.github,
+      value: 'github.com/samuelmuabia',
       href: 'https://github.com/samuelmuabia',
-      color: 'text-gray-900',
+      external: true,
     },
     {
       icon: FaLinkedin,
       label: dict.contact.linkedin,
+      value: 'linkedin.com/in/samuel-muabia-planet',
       href: 'https://www.linkedin.com/in/samuel-muabia-planet',
-      color: 'text-blue-600',
+      external: true,
+    },
+    {
+      icon: FaDownload,
+      label: dict.contact.cv,
+      value: 'Samuel_Muabia_Planet_CV.pdf',
+      href: '/cv_samuel_planet.pdf',
+      external: false,
+      download: true,
     },
   ];
 
   return (
-    <section id="contact" className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-blue-50 to-indigo-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4 sm:mb-6"
-        >
-          {dict.contact.title}
-        </motion.h2>
+    <section id="contact" className="relative overflow-hidden bg-slate-950 py-16 text-white sm:py-20 lg:py-24">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute -right-24 top-0 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl" />
+        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-blue-600/15 blur-3xl" />
+      </div>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading title={dict.contact.title} subtitle={dict.contact.message} dark />
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center text-gray-700 mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base px-4"
-        >
-          {dict.contact.message}
-        </motion.p>
-
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8">
-          {contactLinks.map((link, index) => (
+        <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
+          {links.map((link, index) => (
             <motion.a
-              key={index}
+              key={link.label}
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              {...(link.download ? { download: 'Samuel_Muabia_Planet_CV.pdf' } : {})}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-              className="flex flex-col items-center gap-2 sm:gap-3 p-4 sm:p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow w-full sm:w-auto min-w-[140px]"
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="flex items-center gap-4 rounded-2xl border border-white/12 bg-white/[0.06] p-5 transition hover:border-cyan-400/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
-              <link.icon className={`${link.color}`} size={28} />
-              <span className="font-medium text-gray-700 text-sm sm:text-base">{link.label}</span>
+              <span className="inline-flex shrink-0 rounded-xl bg-cyan-500/15 p-3 text-cyan-300">
+                <link.icon size={20} aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold">{link.label}</span>
+                <span className="mt-0.5 block truncate text-sm text-slate-300">{link.value}</span>
+              </span>
             </motion.a>
           ))}
         </div>
@@ -83,4 +86,3 @@ export default function Contact({ dict }: ContactProps) {
     </section>
   );
 }
-

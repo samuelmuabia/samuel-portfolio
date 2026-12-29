@@ -11,10 +11,14 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        ink: "#0f172a",
+        accent: "#0e7490",
+      },
+      boxShadow: {
+        soft: "0 18px 45px -24px rgba(15, 23, 42, 0.35)",
       },
     },
   },
   plugins: [],
 };
 export default config;
-

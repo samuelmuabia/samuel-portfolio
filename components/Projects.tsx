@@ -1,21 +1,27 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import { FaCode, FaExternalLinkAlt, FaGithub, FaMobileAlt } from 'react-icons/fa';
 import Image from 'next/image';
+import SectionHeading from './SectionHeading';
 
 interface ProjectsProps {
   dict: {
     projects: {
       title: string;
-      note?: string;
+      subtitle: string;
+      note: string;
+      visitProject: string;
+      viewCode: string;
       items: Array<{
         title: string;
         description: string;
         technologies: string[];
-        liveUrl?: string;
-        image?: string;
-        category?: string;
+        liveUrl: string;
+        codeUrl: string;
+        image: string;
+        category: string;
+        status: string;
       }>;
     };
   };
@@ -23,100 +29,99 @@ interface ProjectsProps {
 
 export default function Projects({ dict }: ProjectsProps) {
   return (
-    <section id="projects" className="py-12 sm:py-16 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4 sm:mb-6"
-        >
-          {dict.projects.title}
-        </motion.h2>
+    <section id="projects" className="bg-slate-50 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading title={dict.projects.title} subtitle={dict.projects.subtitle} />
 
-        {dict.projects.note && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-center text-gray-600 text-xs sm:text-sm mb-8 sm:mb-12 max-w-3xl mx-auto italic px-4"
-          >
-            {dict.projects.note}
-          </motion.p>
-        )}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {dict.projects.items.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="bg-gray-50 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow"
-            >
-              {/* Project Image */}
-              <div className="relative w-full h-40 sm:h-48 bg-gradient-to-br from-blue-100 to-indigo-200 overflow-hidden">
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    unoptimized
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="text-4xl sm:text-6xl opacity-30">🚀</div>
-                  </div>
-                )}
-                {project.category && (
-                  <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
-                    <span className="px-2 sm:px-3 py-0.5 sm:py-1 bg-blue-600 text-white text-xs font-semibold rounded-full shadow-lg">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {dict.projects.items.map((project, index) => {
+            const isFeatured = index < 2;
+            return (
+              <motion.article
+                key={project.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.45, delay: (index % 3) * 0.06 }}
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
+              >
+                <div className="relative h-44 shrink-0 overflow-hidden bg-slate-950 sm:h-48">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-cyan-950 to-cyan-800 px-6 text-center text-white">
+                      {index === 0 ? (
+                        <FaMobileAlt size={38} className="text-cyan-300" aria-hidden="true" />
+                      ) : (
+                        <FaCode size={38} className="text-cyan-300" aria-hidden="true" />
+                      )}
+                      <p className="mt-4 text-lg font-bold leading-snug">{project.title}</p>
+                    </div>
+                  )}
+                  <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+                    <span className="rounded-full bg-slate-950/85 px-2.5 py-1 text-xs font-semibold text-white">
                       {project.category}
                     </span>
-                  </div>
-                )}
-              </div>
-
-              <div className="p-4 sm:p-6">
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">
-                  {project.title}
-                </h3>
-                <p className="text-gray-700 mb-3 sm:mb-4 text-xs sm:text-sm leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
-                  {project.technologies.map((tech, techIndex) => (
                     <span
-                      key={techIndex}
-                      className="px-2 sm:px-3 py-0.5 sm:py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full"
+                      className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        isFeatured ? 'bg-emerald-600 text-white' : 'bg-white/90 text-slate-800'
+                      }`}
                     >
-                      {tech}
+                      {project.status}
                     </span>
-                  ))}
+                  </div>
                 </div>
 
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 sm:gap-2 text-blue-600 hover:text-blue-700 font-medium text-xs sm:text-sm transition-colors"
-                  >
-                    <FaExternalLinkAlt size={14} />
-                    Visit Live Website
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-lg font-bold leading-snug text-slate-950">{project.title}</h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">{project.description}</p>
+
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+                    {project.technologies.map((tech) => (
+                      <li key={tech} className="rounded-full bg-cyan-700/10 px-2.5 py-1 text-xs font-medium text-cyan-900">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {(project.liveUrl || project.codeUrl) && (
+                    <div className="mt-5 flex flex-wrap gap-4 border-t border-slate-100 pt-4">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-800 transition hover:text-cyan-600"
+                        >
+                          <FaExternalLinkAlt size={13} aria-hidden="true" /> {dict.projects.visitProject}
+                        </a>
+                      )}
+                      {project.codeUrl && (
+                        <a
+                          href={project.codeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 transition hover:text-cyan-700"
+                        >
+                          <FaGithub size={16} aria-hidden="true" /> {dict.projects.viewCode}
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
+
+        <p className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-slate-500">{dict.projects.note}</p>
       </div>
     </section>
   );
